@@ -1,5 +1,7 @@
 # Kozzy
 
+![kozzy in pink 3D block letters with a tiny green robot waving below](docs/preview.png)
+
 Pretty formatter for [ktlint](https://pinterest.github.io/ktlint/) output. Compact, stylish, and CI-friendly.
 
 ![Output](output.png)
