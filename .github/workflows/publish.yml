@@ -3,7 +3,7 @@ name: Build, Test, and Publish
 on:
   push:
     tags:
-      - 'v2.*.*'
+      - 'v*.*.*'
 
 jobs:
   build:

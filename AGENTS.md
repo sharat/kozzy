@@ -26,12 +26,13 @@ npm run lint:fix                  # auto-fix issues
 kozzy is a pretty formatter for ktlint output. It transforms ktlint JSON/text output into compact, readable formats similar to ESLint stylish reporter.
 
 ### Build Output
-- `dist/index.js` — ESM module
-- `dist/index.cjs` — CommonJS module
-- `dist/index.d.ts` — TypeScript declarations
-- `dist/bin/cmd.cjs` — CLI entry point
+Built with plain `tsc` (no bundler), so type errors fail the build. The package is ESM only; CommonJS users can still `require('kozzy')` because supported Node versions load ESM through `require()`.
 
-**Note:** The `dist/` directory must be built before CLI tests will pass (tests expect `dist/bin/cmd.cjs` to exist). The directory is gitignored.
+- `dist/index.js` — library entry point
+- `dist/index.d.ts` — TypeScript declarations
+- `dist/bin/cmd.js` — CLI entry point
+
+**Note:** The `dist/` directory must be built before the CLI and package tests will pass (they run the built files). The directory is gitignored.
 
 ## Dependency Management
 

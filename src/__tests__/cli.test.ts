@@ -1,15 +1,15 @@
 import { describe, it, expect } from 'vitest'
 import { spawnSync } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-const BIN = resolve(import.meta.dirname, '../../dist/bin/cmd.cjs')
+const BIN = resolve(import.meta.dirname, '../../dist/bin/cmd.js')
 const LINT_LINE = '/src/main/Foo.kt:10:5: Unexpected blank line(s) before "}"'
 const KTLINT_JSON = JSON.stringify([
   {
     file: '/src/main/Foo.kt',
     errors: [
-      { line: 10, column: 5, ruleId: 'no-consecutive-blank-lines', detail: 'Unexpected blank line(s) before "}"' }
+      { line: 10, column: 5, rule: 'no-consecutive-blank-lines', message: 'Unexpected blank line(s) before "}"' }
     ]
   }
 ])
@@ -25,6 +25,20 @@ function runCLI(input: string, args: string[] = []) {
 describe('CLI integration', () => {
   it('built binary exists', () => {
     expect(existsSync(BIN)).toBe(true)
+  })
+
+  it('prints usage with --help', () => {
+    const result = runCLI('', ['--help'])
+    expect(result.status).toBe(0)
+    expect(result.stdout).toContain('Usage:')
+    expect(result.stdout).toContain('--stdin')
+  })
+
+  it('prints the package version with --version', () => {
+    const pkg = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../package.json'), 'utf8'))
+    const result = runCLI('', ['--version'])
+    expect(result.status).toBe(0)
+    expect(result.stdout.trim()).toBe(pkg.version)
   })
 
   it('exits with code 0 when there are no lint errors', () => {
@@ -78,7 +92,7 @@ describe('CLI integration', () => {
         {
           file: '/src/main/Bar.kt',
           errors: [
-            { line: 5, column: 1, ruleId: 'final-newline', detail: 'Missing newline' }
+            { line: 5, column: 1, rule: 'final-newline', message: 'Missing newline' }
           ]
         }
       ]

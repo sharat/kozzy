@@ -52,6 +52,8 @@ ktlint | kozzy
 ktlint | kozzy --stdin
 ```
 
+Both ktlint's default text output and its JSON reporter (`ktlint --reporter=json`) are supported. Output from other tools, such as Android Lint, is not.
+
 ## CLI Options
 
 | Option | Description |

@@ -1,0 +1,54 @@
+[
+    {
+        "file": "/project/src/Foo.kt",
+        "errors": [
+            {
+                "line": 3,
+                "column": 10,
+                "message": "Missing spacing before \"{\"",
+                "rule": "standard:curly-spacing"
+            },
+            {
+                "line": 3,
+                "column": 10,
+                "message": "Expected a single space before class body",
+                "rule": "standard:class-signature"
+            },
+            {
+                "line": 4,
+                "column": 1,
+                "message": "Unexpected indentation (2) (should be 4)",
+                "rule": "standard:indent"
+            }
+        ]
+    },
+    {
+        "file": "/project/src/Main.kt",
+        "errors": [
+            {
+                "line": 4,
+                "column": 14,
+                "message": "Unnecessary semicolon",
+                "rule": "standard:no-semi"
+            },
+            {
+                "line": 5,
+                "column": 13,
+                "message": "Unexpected spacing after \"(\"",
+                "rule": "standard:paren-spacing"
+            },
+            {
+                "line": 5,
+                "column": 18,
+                "message": "Unexpected spacing before \")\"",
+                "rule": "standard:paren-spacing"
+            },
+            {
+                "line": 6,
+                "column": 1,
+                "message": "Unexpected blank line(s) before \"}\"",
+                "rule": "standard:no-blank-line-before-rbrace"
+            }
+        ]
+    }
+]

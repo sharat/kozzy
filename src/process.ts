@@ -6,13 +6,9 @@ const LINE_RE = /(.+\.\w+):(\d+:\d+):\s(.+)/i
 
 // Parse regular ktlint text output (fallback)
 export function extractLine(line: string): LintResult | null {
-  const match = line.match(LINE_RE)
-  if (match == null || match.length < 4) return null
-  return {
-    path: match[1],
-    line: match[2],
-    message: match[3],
-  }
+  const [, path, position, message] = line.match(LINE_RE) ?? []
+  if (!path || !position || !message) return null
+  return { path, line: position, message }
 }
 
 export function buildResultMap(lines: string[]): Map<string, LintResult[]> {
@@ -28,12 +24,20 @@ export function buildResultMap(lines: string[]): Map<string, LintResult[]> {
   return dataMap
 }
 
+// ktlint logs to stdout as well, so warnings can surround the JSON report
+function extractJson(output: string): string {
+  const lines = output.split('\n')
+  const start = lines.findIndex((line) => /^[[{]/.test(line))
+  const end = lines.findLastIndex((line) => /[\]}]\s*$/.test(line))
+  return start === -1 ? '' : lines.slice(start, end + 1).join('\n')
+}
+
 // Parse ktlint JSON output (primary)
 export function parseKtlintJson(json: string): Map<string, LintResult[]> {
   const dataMap = new Map<string, LintResult[]>()
   
   try {
-    const parsed = JSON.parse(json) as KtlintJsonOutput | KtlintFile[]
+    const parsed = JSON.parse(extractJson(json)) as KtlintJsonOutput | KtlintFile[]
     
     // Handle both formats: { errors: [...] } or [...]
     const files: KtlintFile[] = Array.isArray(parsed) ? parsed : parsed.errors || []
@@ -44,7 +48,7 @@ export function parseKtlintJson(json: string): Map<string, LintResult[]> {
       const results: LintResult[] = file.errors.map((err) => ({
         path: file.file,
         line: `${err.line}:${err.column}`,
-        message: err.detail,
+        message: err.rule ? `${err.message} (${err.rule})` : err.message,
       }))
       
       dataMap.set(file.file, results)

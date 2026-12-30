@@ -1,0 +1,22 @@
+/project/src/Foo.kt:3:10: Expected a single space before class body (can be auto-corrected) (standard:class-signature)
+/project/src/Foo.kt:3:10: Missing spacing before '{' (can be auto-corrected) (standard:curly-spacing)
+/project/src/Foo.kt:4:1: Unexpected indentation (2) (should be 4) (can be auto-corrected) (standard:indent)
+/project/src/Main.kt:4:14: Unnecessary semicolon (can be auto-corrected) (standard:semicolon)
+/project/src/Main.kt:5:13: Unexpected spacing after '(' (can be auto-corrected) (standard:paren-spacing)
+/project/src/Main.kt:5:18: Unexpected spacing before ')' (can be auto-corrected) (standard:paren-spacing)
+/project/src/Main.kt:6:1: Unexpected blank line(s) before '}' (can be auto-corrected) (standard:no-blank-line-before-rbrace)
+11:45:02.760 [main] WARN io.github.ktlint.core.cli.internal.KtlintCommandLine -- Lint has found errors than can be autocorrected using 'ktlint --format'
+
+Summary of violations (descending on total) by by rule:
+  |--------------------------------------|---------------|----------------------|-------------------------|-------|
+  | Category                             | Autocorrected | Can be autocorrected | Cannot be autocorrected | Total |
+  |--------------------------------------|---------------|----------------------|-------------------------|-------|
+  | standard:paren-spacing               |       0       |           2          |            0            |   2   |
+  | standard:class-signature             |       0       |           1          |            0            |   1   |
+  | standard:curly-spacing               |       0       |           1          |            0            |   1   |
+  | standard:indent                      |       0       |           1          |            0            |   1   |
+  | standard:no-blank-line-before-rbrace |       0       |           1          |            0            |   1   |
+  | standard:semicolon                   |       0       |           1          |            0            |   1   |
+  |--------------------------------------|---------------|----------------------|-------------------------|-------|
+  | Total                                |       0       |           7          |            0            |   7   |
+  |--------------------------------------|---------------|----------------------|-------------------------|-------|
