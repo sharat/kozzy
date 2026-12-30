@@ -8,7 +8,13 @@ const BIN = resolve(import.meta.dirname, '../../dist/bin/cmd.js')
 const FIXTURES = resolve(import.meta.dirname, 'fixtures')
 
 function runCLI(input: string) {
-  return spawnSync(process.execPath, [BIN, '--stdin'], { input, encoding: 'utf8', timeout: 5000 })
+  return spawnSync(process.execPath, [BIN, '--stdin'], {
+    input,
+    encoding: 'utf8',
+    timeout: 5000,
+    // Colors are enabled when CI is set, which would break matching on the output
+    env: { ...process.env, NO_COLOR: '1' },
+  })
 }
 
 describe.each(['1.8.0', '2.0.0'])('ktlint %s output', (version) => {
