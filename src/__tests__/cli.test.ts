@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { spawnSync } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const BIN = resolve(import.meta.dirname, '../../dist/bin/cmd.js')
@@ -25,6 +25,20 @@ function runCLI(input: string, args: string[] = []) {
 describe('CLI integration', () => {
   it('built binary exists', () => {
     expect(existsSync(BIN)).toBe(true)
+  })
+
+  it('prints usage with --help', () => {
+    const result = runCLI('', ['--help'])
+    expect(result.status).toBe(0)
+    expect(result.stdout).toContain('Usage:')
+    expect(result.stdout).toContain('--stdin')
+  })
+
+  it('prints the package version with --version', () => {
+    const pkg = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../package.json'), 'utf8'))
+    const result = runCLI('', ['--version'])
+    expect(result.status).toBe(0)
+    expect(result.stdout.trim()).toBe(pkg.version)
   })
 
   it('exits with code 0 when there are no lint errors', () => {
