@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-const BIN = resolve(import.meta.dirname, '../../dist/bin/cmd.cjs')
+const BIN = resolve(import.meta.dirname, '../../dist/bin/cmd.js')
 const LINT_LINE = '/src/main/Foo.kt:10:5: Unexpected blank line(s) before "}"'
 const KTLINT_JSON = JSON.stringify([
   {

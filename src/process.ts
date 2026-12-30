@@ -6,13 +6,9 @@ const LINE_RE = /(.+\.\w+):(\d+:\d+):\s(.+)/i
 
 // Parse regular ktlint text output (fallback)
 export function extractLine(line: string): LintResult | null {
-  const match = line.match(LINE_RE)
-  if (match == null || match.length < 4) return null
-  return {
-    path: match[1],
-    line: match[2],
-    message: match[3],
-  }
+  const [, path, position, message] = line.match(LINE_RE) ?? []
+  if (!path || !position || !message) return null
+  return { path, line: position, message }
 }
 
 export function buildResultMap(lines: string[]): Map<string, LintResult[]> {
