@@ -77,14 +77,14 @@ describe('parseKtlintJson', () => {
       {
         file: '/src/main/Foo.kt',
         errors: [
-          { line: 10, column: 5, ruleId: 'no-consecutive-blank-lines', detail: 'Unexpected blank line(s) before "}"' },
-          { line: 22, column: 1, ruleId: 'no-semi', detail: 'Redundant semicolon' }
+          { line: 10, column: 5, rule: 'no-consecutive-blank-lines', message: 'Unexpected blank line(s) before "}"' },
+          { line: 22, column: 1, rule: 'no-semi', message: 'Redundant semicolon' }
         ]
       },
       {
         file: '/src/main/Bar.kt',
         errors: [
-          { line: 3, column: 1, ruleId: 'final-newline', detail: 'Missing newline before "}"' }
+          { line: 3, column: 1, rule: 'final-newline', message: 'Missing newline before "}"' }
         ]
       }
     ])
@@ -98,7 +98,7 @@ describe('parseKtlintJson', () => {
     expect(fooErrors[0]).toEqual({
       path: '/src/main/Foo.kt',
       line: '10:5',
-      message: 'Unexpected blank line(s) before "}"'
+      message: 'Unexpected blank line(s) before "}" (no-consecutive-blank-lines)'
     })
   })
 
@@ -108,7 +108,7 @@ describe('parseKtlintJson', () => {
         {
           file: '/src/main/Foo.kt',
           errors: [
-            { line: 10, column: 5, ruleId: 'no-consecutive-blank-lines', detail: 'Unexpected blank line' }
+            { line: 10, column: 5, rule: 'no-consecutive-blank-lines', message: 'Unexpected blank line' }
           ]
         }
       ]
@@ -218,7 +218,7 @@ describe('processJson', () => {
       {
         file: '/src/main/Foo.kt',
         errors: [
-          { line: 10, column: 5, ruleId: 'no-consecutive-blank-lines', detail: 'Unexpected blank line' }
+          { line: 10, column: 5, rule: 'no-consecutive-blank-lines', message: 'Unexpected blank line' }
         ]
       }
     ])

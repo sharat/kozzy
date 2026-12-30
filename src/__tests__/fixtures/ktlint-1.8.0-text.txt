@@ -1,0 +1,16 @@
+/project/src/Foo.kt:3:10: Missing spacing before "{" (standard:curly-spacing)
+/project/src/Foo.kt:3:10: Expected a single space before class body (standard:class-signature)
+/project/src/Foo.kt:4:1: Unexpected indentation (2) (should be 4) (standard:indent)
+/project/src/Main.kt:4:14: Unnecessary semicolon (standard:no-semi)
+/project/src/Main.kt:5:13: Unexpected spacing after "(" (standard:paren-spacing)
+/project/src/Main.kt:5:18: Unexpected spacing before ")" (standard:paren-spacing)
+/project/src/Main.kt:6:1: Unexpected blank line(s) before "}" (standard:no-blank-line-before-rbrace)
+11:45:01.266 [main] WARN com.pinterest.ktlint.cli.internal.KtlintCommandLine -- Lint has found errors than can be autocorrected using 'ktlint --format'
+
+Summary error count (descending) by rule:
+  standard:paren-spacing: 2
+  standard:class-signature: 1
+  standard:curly-spacing: 1
+  standard:indent: 1
+  standard:no-blank-line-before-rbrace: 1
+  standard:no-semi: 1

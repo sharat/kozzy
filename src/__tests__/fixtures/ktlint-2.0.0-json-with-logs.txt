@@ -1,0 +1,56 @@
+11:45:02.471 [main] INFO io.github.ktlint.core.cli.internal.KtlintCommandLine -- Enable default patterns [**/*.kt, **/*.kts]
+11:45:02.748 [main] WARN io.github.ktlint.core.cli.internal.KtlintCommandLine -- Lint has found errors than can be autocorrected using 'ktlint --format'
+[
+    {
+        "file": "/project/src/Foo.kt",
+        "errors": [
+            {
+                "line": 3,
+                "column": 10,
+                "message": "Expected a single space before class body (can be auto-corrected)",
+                "rule": "standard:class-signature"
+            },
+            {
+                "line": 3,
+                "column": 10,
+                "message": "Missing spacing before '{' (can be auto-corrected)",
+                "rule": "standard:curly-spacing"
+            },
+            {
+                "line": 4,
+                "column": 1,
+                "message": "Unexpected indentation (2) (should be 4) (can be auto-corrected)",
+                "rule": "standard:indent"
+            }
+        ]
+    },
+    {
+        "file": "/project/src/Main.kt",
+        "errors": [
+            {
+                "line": 4,
+                "column": 14,
+                "message": "Unnecessary semicolon (can be auto-corrected)",
+                "rule": "standard:semicolon"
+            },
+            {
+                "line": 5,
+                "column": 13,
+                "message": "Unexpected spacing after '(' (can be auto-corrected)",
+                "rule": "standard:paren-spacing"
+            },
+            {
+                "line": 5,
+                "column": 18,
+                "message": "Unexpected spacing before ')' (can be auto-corrected)",
+                "rule": "standard:paren-spacing"
+            },
+            {
+                "line": 6,
+                "column": 1,
+                "message": "Unexpected blank line(s) before '}' (can be auto-corrected)",
+                "rule": "standard:no-blank-line-before-rbrace"
+            }
+        ]
+    }
+]

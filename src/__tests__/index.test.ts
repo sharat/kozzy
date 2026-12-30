@@ -83,7 +83,7 @@ describe('CompactStream', () => {
       {
         file: '/src/main/Foo.kt',
         errors: [
-          { line: 10, column: 5, ruleId: 'no-consecutive-blank-lines', detail: 'Unexpected blank line' }
+          { line: 10, column: 5, rule: 'no-consecutive-blank-lines', message: 'Unexpected blank line' }
         ]
       }
     ])

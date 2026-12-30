@@ -8,8 +8,8 @@ export interface LintResult {
 export interface KtlintViolation {
   line: number
   column: number
-  ruleId: string
-  detail: string
+  message: string
+  rule: string
 }
 
 export interface KtlintFile {

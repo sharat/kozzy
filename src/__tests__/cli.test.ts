@@ -9,7 +9,7 @@ const KTLINT_JSON = JSON.stringify([
   {
     file: '/src/main/Foo.kt',
     errors: [
-      { line: 10, column: 5, ruleId: 'no-consecutive-blank-lines', detail: 'Unexpected blank line(s) before "}"' }
+      { line: 10, column: 5, rule: 'no-consecutive-blank-lines', message: 'Unexpected blank line(s) before "}"' }
     ]
   }
 ])
@@ -78,7 +78,7 @@ describe('CLI integration', () => {
         {
           file: '/src/main/Bar.kt',
           errors: [
-            { line: 5, column: 1, ruleId: 'final-newline', detail: 'Missing newline' }
+            { line: 5, column: 1, rule: 'final-newline', message: 'Missing newline' }
           ]
         }
       ]
